@@ -75,6 +75,7 @@ public class GrilleTarifaire
         catch (ExceptionMetier)
         {
             Liberer(tranches);
+            throw;
         }
         
         return tranches;

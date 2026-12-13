@@ -34,9 +34,12 @@ public class GrilleTarifaireTest
         Assert.Equal(18, grille.Vague(CodeVague.REGULAR).PlacesRestantes()); // 2 places vendues
     }
 
-    [Fact(Skip = "TP3 R3")]
+    [Fact]
     public void R3_sans_assez_de_places_rien_n_est_reserve()
     {
-        // TODO TP3 R3 : demander plus que le total disponible lève PlusDePlacesException et ne consomme rien
+        var grille = GrilleStandard();
+        
+        Assert.ThrowsAny<PlusDePlacesException>(() => grille.Reserver(TypePass.PASS_1_JOUR, new Quantite(1001), FinLastMinute));
+        Assert.Equal(1000, grille.Vague(CodeVague.LAST_MINUTE)!.PlacesRestantes());
     }
 }
