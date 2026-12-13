@@ -39,10 +39,14 @@ public class BilletTest
         Assert.ThrowsAny<PrixDeReventeTropEleveException>(() => billet.MettreEnRevente(Montant.Euros(150)));
     }
 
-    [Fact(Skip = "TP3 R6")]
+    [Fact]
     public void R6_revente_au_prix_d_achat_commission_de_5_pourcents()
     {
-        // TODO TP3 R6 : à 149 €, commission 7,45 €, net vendeur 141,55 €, billet EN_REVENTE
+        var billet = UnPass3JoursAchete149Euros();
+        var offre = billet.MettreEnRevente(Montant.Euros(149));
+        Assert.Equal(Montant.Euros("7.45"), offre.Commission);
+        Assert.Equal(Montant.Euros("141.55"), offre.NetVendeur);
+        Assert.Equal(StatutBillet.EN_REVENTE, billet.Statut);
     }
 
     [Fact(Skip = "TP3 R6")]
