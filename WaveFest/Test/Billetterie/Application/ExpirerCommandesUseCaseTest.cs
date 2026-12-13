@@ -37,9 +37,16 @@ public class ExpirerCommandesUseCaseTest
         Assert.Equal(10, _grilles.Courante().Vague(CodeVague.EARLY).PlacesRestantes());
     }
 
-    [Fact(Skip = "TP3 R4")]
+    [Fact(Skip = "TP3 R4 : en attente de ExpirerCommandesUseCase.Executer()")]
     public void R4_une_commande_recente_n_expire_pas()
     {
-        // TODO TP3 R4 : après 10 minutes, rien n'expire
+        CommandeId id = _acheter.Executer(new AcheterPass(FestivalierId.Nouveau(), Fixtures.EmailAlice, Fixtures.Alice, Formule.TroisJours(), Quantite.De(4)));
+
+        _horloge.Avancer(TimeSpan.FromMinutes(10));
+        int expirees = _expirer.Executer();
+
+        Assert.Equal(0, expirees);
+        Assert.Equal(StatutCommande.EN_COURS, _commandes.ParId(id)!.Statut);
+        Assert.Equal(6, _grilles.Courante().Vague(CodeVague.EARLY).PlacesRestantes());
     }
 }
