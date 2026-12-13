@@ -32,10 +32,11 @@ public class BilletTest
 
     // ---------- R6 : revente plafonnée, commission 5 % ----------
 
-    [Fact(Skip = "TP3 R6")]
+    [Fact]
     public void R6_revente_refusee_au_dessus_du_prix_d_achat()
     {
-        // TODO TP3 R6 : revendre à 150 € un billet payé 149 € lève PrixDeReventeTropEleveException
+        var billet = UnPass3JoursAchete149Euros();
+        Assert.ThrowsAny<PrixDeReventeTropEleveException>(() => billet.MettreEnRevente(Montant.Euros(150)));
     }
 
     [Fact(Skip = "TP3 R6")]
