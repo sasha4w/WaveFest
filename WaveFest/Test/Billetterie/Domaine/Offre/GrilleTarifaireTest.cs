@@ -7,16 +7,22 @@ using static WaveFest.Test.Support.Fixtures;
 
 public class GrilleTarifaireTest
 {
-    [Fact(Skip = "TP3 R2")]
+    [Fact]
     public void R2_le_prix_est_celui_de_la_vague_active()
     {
-        // TODO TP3 R2 : en janvier, un pass 3 jours coûte 149 € (EARLY)
+        var prix = GrilleStandard().Vague(CodeVague.EARLY)?.Prix(TypePass.PASS_3_JOURS);
+        
+        Assert.Equal(Montant.Euros(149), prix);
     }
 
-    [Fact(Skip = "TP3 R2")]
+    [Fact]
     public void R2_apres_sa_date_de_fin_la_vague_suivante_s_applique()
     {
-        // TODO TP3 R2 : le lendemain de FinEarly, la vague active est REGULAR
+        var vagueFinEarly = GrilleStandard().VagueActive(FinEarly);
+        Assert.Equal(CodeVague.EARLY, vagueFinEarly?.Code);
+        
+        var vagueRegular = GrilleStandard().VagueActive(FinEarly.AddDays(1));
+        Assert.Equal(CodeVague.REGULAR, vagueRegular?.Code);
     }
 
     [Fact]
