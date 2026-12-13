@@ -60,9 +60,14 @@ public class PayerCommandeUseCaseTest
         Assert.Equal(3, evenement.Billets.Count);
     }
 
-    [Fact(Skip = "TP3 R4")]
+    [Fact(Skip = "TP3 R4 : en attente de PayerCommandeUseCase.Executer()")]
     public void R4_une_commande_expiree_n_est_jamais_envoyee_au_psp()
     {
-        // TODO TP3 R4 : 16 minutes après l'achat, payer lève CommandeExpireeException et le PSP n'est pas appelé
+        CommandeId id = AliceAchete(Formule.TroisJours(), 2);
+        _horloge.Avancer(TimeSpan.FromMinutes(16));
+
+        Assert.Throws<CommandeExpireeException>(() => _payer.Executer(id));
+        Assert.Equal(0, _pspQuiAccepte.AppelsPsp);
+        Assert.Equal(0, _billets.Nombre());
     }
 }
