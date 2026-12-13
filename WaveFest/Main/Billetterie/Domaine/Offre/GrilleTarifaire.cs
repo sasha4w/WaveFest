@@ -48,6 +48,7 @@ public class GrilleTarifaire
         var tranches = new List<Tranche>();
         var vague = VagueActive(maintenant);
         
+        // TODO: Repasser dessus parce que en sah c'est moche
         try
         {
             for (var i = 0; i < quantite.Valeur; i++)
@@ -60,17 +61,21 @@ public class GrilleTarifaire
                 if (vague.PlacesRestantes() == 0)
                 {
                     vague = NextVague(vague.Code);
+
+                    if (vague == null)
+                    {
+                        throw new PlusDePlacesException(quantite.Valeur, 0);
+                    }
                 }
-                else
-                {
-                    vague.Vendre(1);
-                    tranches.Add(new Tranche(vague.Code, quantite, vague.Prix(type)));
-                }
+                
+                vague.Vendre(1);
+                tranches.Add(new Tranche(vague.Code, quantite, vague.Prix(type)));
             }
         }
         catch (ExceptionMetier)
         {
             Liberer(tranches);
+            throw;
         }
         
         return tranches;

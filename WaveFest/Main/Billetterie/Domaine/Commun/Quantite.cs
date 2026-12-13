@@ -9,6 +9,11 @@ public sealed record Quantite
     {
         // TODO TP3 : refuser une quantité nulle ou négative (ExceptionMetier)
         Valeur = valeur;
+        if (valeur <= 0)
+        {
+            throw new ExceptionMetier("La quantité doit être positive.");
+        }
+
     }
 
     public static Quantite De(int valeur) => new(valeur);
