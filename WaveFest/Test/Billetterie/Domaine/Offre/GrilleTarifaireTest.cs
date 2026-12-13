@@ -28,7 +28,6 @@ public class GrilleTarifaireTest
     [Fact]
     public void R3_quota_epuise_la_vente_bascule_sur_la_vague_suivante()
     {
-        // TODO TP3 R3 : EARLY a 10 places ; on en vend 8 puis on en demande 4 : 2 en EARLY + 2 en REGULAR
         var grille = GrilleStandard();
         grille.Reserver(TypePass.PASS_1_JOUR, new Quantite(8), FinEarly);
         
