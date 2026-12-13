@@ -19,15 +19,27 @@ public class GrilleTarifaireTest
         // TODO TP3 R2 : le lendemain de FinEarly, la vague active est REGULAR
     }
 
-    [Fact(Skip = "TP3 R3")]
+    [Fact]
     public void R3_quota_epuise_la_vente_bascule_sur_la_vague_suivante()
     {
         // TODO TP3 R3 : EARLY a 10 places ; on en vend 8 puis on en demande 4 : 2 en EARLY + 2 en REGULAR
+        var grille = GrilleStandard();
+        grille.Reserver(TypePass.PASS_1_JOUR, new Quantite(8), FinEarly);
+        
+        Assert.Equal(2, grille.Vague(CodeVague.EARLY).PlacesRestantes()); // 8 places vendues
+
+        grille.Reserver(TypePass.PASS_1_JOUR, new Quantite(4), FinEarly);
+        
+        Assert.Equal(0, grille.Vague(CodeVague.EARLY).PlacesRestantes()); // 10 places vendues
+        Assert.Equal(18, grille.Vague(CodeVague.REGULAR).PlacesRestantes()); // 2 places vendues
     }
 
-    [Fact(Skip = "TP3 R3")]
+    [Fact]
     public void R3_sans_assez_de_places_rien_n_est_reserve()
     {
-        // TODO TP3 R3 : demander plus que le total disponible lève PlusDePlacesException et ne consomme rien
+        var grille = GrilleStandard();
+        
+        Assert.ThrowsAny<PlusDePlacesException>(() => grille.Reserver(TypePass.PASS_1_JOUR, new Quantite(1001), FinLastMinute));
+        Assert.Equal(1000, grille.Vague(CodeVague.LAST_MINUTE)!.PlacesRestantes());
     }
 }
