@@ -19,10 +19,12 @@ public class CommandeTest
         Assert.Equal(4, commande.NombreDeBillets());
     }
 
-    [Fact(Skip = "TP3 R1")]
+    [Fact]
     public void R1_accepte_exactement_6_billets()
     {
-        // TODO TP3 R1 : Given une commande vide, When on ajoute 6 billets, Then elle contient 6 billets
+        var commande = UneCommandeOuverteA(Maintenant);
+        commande.AjouterBillets(Formule.TroisJours(), Tranche(6, 149));
+        Assert.Equal(6, commande.NombreDeBillets());
     }
 
     [Fact]
