@@ -52,7 +52,7 @@ public class Commande : RacineAgregat
     public bool EstExpireeA(DateTimeOffset maintenant)
     {
         // TODO TP3 R4 : en cours ET 15 minutes écoulées depuis l'ouverture
-        throw new NotImplementedException("TODO TP3 R4");
+        return Statut == StatutCommande.EN_COURS && maintenant - OuverteLe >= DelaiDePaiement;
     }
 
     /// <summary>À appeler AVANT de solliciter le PSP : on ne fait pas payer une commande expirée ou vide.</summary>
