@@ -7,10 +7,12 @@ using static WaveFest.Test.Support.Fixtures;
 
 public class GrilleTarifaireTest
 {
-    [Fact(Skip = "TP3 R2")]
+    [Fact]
     public void R2_le_prix_est_celui_de_la_vague_active()
     {
-        // TODO TP3 R2 : en janvier, un pass 3 jours coûte 149 € (EARLY)
+        var prix = GrilleStandard().Vague(CodeVague.EARLY)?.Prix(TypePass.PASS_3_JOURS);
+        
+        Assert.Equal(Montant.Euros(149), prix);
     }
 
     [Fact(Skip = "TP3 R2")]
