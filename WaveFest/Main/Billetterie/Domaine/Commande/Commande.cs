@@ -91,10 +91,10 @@ public class Commande : RacineAgregat
         // TODO TP3 R4 : vérifier l'expiration, passer au statut EXPIREE, enregistrer CommandeExpiree
         if (!EstExpireeA(maintenant))
         {
-            throw new ExceptionMetier("Commande ne peut pas encore expirer")
+            throw new ExceptionMetier("Commande ne peut pas encore expirer");
         }
         Statut = StatutCommande.EXPIREE;
-        Enregistrer( new CommandeExpiree(Id, Lignes, maintenant));
+        Enregistrer(new CommandeExpiree(Id, Lignes, maintenant));
     }
 
     private void ExigerStatut(StatutCommande attendu)
