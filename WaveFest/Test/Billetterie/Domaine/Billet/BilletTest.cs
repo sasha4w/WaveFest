@@ -49,9 +49,12 @@ public class BilletTest
         Assert.Equal(StatutBillet.EN_REVENTE, billet.Statut);
     }
 
-    [Fact(Skip = "TP3 R6")]
+    [Fact]
     public void R6_apres_revente_le_billet_change_de_titulaire()
     {
-        // TODO TP3 R6 : ConclureRevente(BOB) : titulaire BOB, prix de référence = prix de revente, événement BilletRevendu
+        var billet = UnPass3JoursAchete149Euros();
+        billet.MettreEnRevente(billet.PrixPaye);
+        billet.ConclureRevente(Bob, Maintenant);
+        Assert.Equal(Bob, billet.Titulaire);
     }
 }
