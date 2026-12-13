@@ -29,8 +29,11 @@ public class Vague
 
     public bool EstOuverteA(DateTimeOffset maintenant)
     {
-        // TODO TP3 R2/R3 : ouverte si la date de fin n'est pas passée ET s'il reste des places
-        throw new NotImplementedException("TODO TP3 R2/R3");
+        if (maintenant > FinDeVente || PlacesRestantes() <= 0)
+        {
+            return false;
+        }
+        return true;
     }
 
     public int PlacesRestantes() => Quota - _vendus;
