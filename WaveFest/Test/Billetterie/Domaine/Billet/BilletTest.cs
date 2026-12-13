@@ -14,10 +14,12 @@ public class BilletTest
 
     // ---------- R5 : changement de nom gratuit jusqu'à J-7 ----------
 
-    [Fact(Skip = "TP3 R5")]
+    [Fact]
     public void R5_changement_de_nom_accepte_avant_J_moins_7()
     {
-        // TODO TP3 R5 : à J-8, le titulaire devient BOB
+        var billet = UnPass3JoursAchete149Euros();
+        billet.ChangerTitulaire(Bob, Dates.Ouverture.AddDays(-8), Dates);
+        Assert.Equal(Bob, billet.Titulaire);
     }
 
     [Fact(Skip = "TP3 R5")]
