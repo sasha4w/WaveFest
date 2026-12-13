@@ -6,15 +6,21 @@ using WaveFest.Main.Billetterie.Infrastructure.Psp;
 
 public class PspPaiementAdapterTest
 {
-    [Fact(Skip = "TP3 ACL")]
+    [Fact]
     public void Un_paiement_succeeded_devient_PaiementConfirme()
     {
-        // TODO TP3 ACL : avec un PSP qui accepte tout, le résultat est un PaiementConfirme
+        var apiPsp = new ApiPspSimulee(new Random(), 0.0, 0.0);
+        var pspPaiementAdapter = new PspPaiementAdapter(apiPsp);
+        
+        Assert.IsType<ResultatPaiement.PaiementConfirme>(pspPaiementAdapter.Payer(new CommandeId("12345"), Montant.Euros(10)));
     }
 
-    [Fact(Skip = "TP3 ACL")]
+    [Fact]
     public void Un_paiement_refuse_par_la_banque_devient_PaiementRefuse()
     {
-        // TODO TP3 ACL : avec un PSP qui refuse tout (taux d'échec 1.0), le résultat est un PaiementRefuse
+        var apiPsp = new ApiPspSimulee(new Random(), 1.0, 0.0);
+        var pspPaiementAdapter = new PspPaiementAdapter(apiPsp);
+        
+        Assert.IsType<ResultatPaiement.PaiementRefuse>(pspPaiementAdapter.Payer(new CommandeId("12345"), Montant.Euros(10)));
     }
 }

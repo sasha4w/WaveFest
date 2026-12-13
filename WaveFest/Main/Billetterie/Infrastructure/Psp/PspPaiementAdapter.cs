@@ -18,7 +18,13 @@ public class PspPaiementAdapter : PortPaiement
 
     public ResultatPaiement Payer(CommandeId commande, Montant montant)
     {
-        // TODO TP3 ACL : appeler _psp.CreateCharge (centimes, devise en minuscules, metadata ref) et traduire le statut
-        throw new NotImplementedException("TODO TP3 ACL");
+        var charge = _psp.CreateCharge(montant.EnCentimes(), montant.Devise, new Dictionary<string, string>
+        {
+            {"CommandId", commande.Valeur}
+        });
+
+        return charge.Status == "succeeded"
+            ? new ResultatPaiement.PaiementConfirme(commande, charge.Id)
+            : new ResultatPaiement.PaiementRefuse(commande, charge.Status);
     }
 }
