@@ -58,10 +58,17 @@ public class CommandeTest
         Assert.ThrowsAny<CommandeExpireeException>(() => commande.ConfirmerPaiement(Maintenant + TimeSpan.FromMinutes(16)));
     }
 
-    [Fact(Skip = "TP3 R4")]
+    [Fact]
     public void R4_l_expiration_publie_CommandeExpiree()
     {
         // TODO TP3 R4 : Expirer() passe la commande EXPIREE et enregistre CommandeExpiree
+        // Given : une commande ouverte à Maintenant
+        Commande commande = UneCommandeOuverteA(Maintenant);
+        // When : on la fait expirer après 15 minutes
+        commande.Expirer(Maintenant + TimeSpan.FromMinutes(15));
+        // Then : statut EXPIREE et un seul événement CommandeExpiree
+        Assert.Equal(StatutCommande.EXPIREE, commande.Statut);
+        Assert.IsType<CommandeExpiree>(Assert.Single(commande.Evenements));
     }
 
     // ---------- Paiement ----------
