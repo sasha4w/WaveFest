@@ -23,8 +23,7 @@ public class GrilleTarifaire
     /// <summary>La première vague ouverte à cet instant, s'il y en a une.</summary>
     public Vague? VagueActive(DateTimeOffset maintenant)
     {
-        // TODO TP3 R2 : renvoyer la première vague ouverte à cet instant
-        throw new NotImplementedException("TODO TP3 R2");
+        return _vagues.FirstOrDefault(v => v.EstOuverteA(maintenant));
     }
 
     /// <summary>
