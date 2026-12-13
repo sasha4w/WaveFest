@@ -26,6 +26,18 @@ public class GrilleTarifaire
         return _vagues.FirstOrDefault(v => v.EstOuverteA(maintenant));
     }
 
+    private Vague? NextVague(CodeVague code)
+    {
+        var vague = code switch
+        {
+            CodeVague.EARLY => Vague(CodeVague.REGULAR),
+            CodeVague.REGULAR => Vague(CodeVague.LAST_MINUTE),
+            _ => null
+        };
+
+        return vague;
+    }
+
     /// <summary>
     /// Réserve des places et renvoie les tranches tarifaires correspondantes.
     /// Si la vague active n'a plus assez de places, le reste bascule sur la vague suivante (R3).
@@ -33,8 +45,35 @@ public class GrilleTarifaire
     /// </summary>
     public IReadOnlyList<Tranche> Reserver(TypePass type, Quantite quantite, DateTimeOffset maintenant)
     {
-        // TODO TP3 R2/R3 : découper la quantité en tranches, vague par vague, puis consommer les quotas
-        throw new NotImplementedException("TODO TP3 R2/R3");
+        var tranches = new List<Tranche>();
+        var vague = VagueActive(maintenant);
+        
+        try
+        {
+            for (var i = 0; i < quantite.Valeur; i++)
+            {
+                if (vague == null)
+                {
+                    throw new ExceptionMetier("Pas de vague active à cette date");
+                }
+                
+                if (vague.PlacesRestantes() == 0)
+                {
+                    vague = NextVague(vague.Code);
+                }
+                else
+                {
+                    vague.Vendre(1);
+                    tranches.Add(new Tranche(vague.Code, quantite, vague.Prix(type)));
+                }
+            }
+        }
+        catch (ExceptionMetier)
+        {
+            Liberer(tranches);
+        }
+        
+        return tranches;
     }
 
     /// <summary>Remet des places dans le quota de leur vague (commande expirée, annulation...).</summary>
