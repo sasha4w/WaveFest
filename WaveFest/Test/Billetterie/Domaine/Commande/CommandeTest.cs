@@ -36,22 +36,39 @@ public class CommandeTest
 
     // ---------- R4 : 15 minutes pour payer ----------
 
-    [Fact(Skip = "TP3 R4")]
+    [Fact]
     public void R4_une_commande_non_payee_expire_apres_15_minutes()
     {
-        // TODO TP3 R4 : pas expirée à 14 min 59 s, expirée à 15 min
+        // Given : une commande ouverte à Maintenant
+        Commande commande = UneCommandeOuverteA(Maintenant);
+        // When / Then : à 14 min 59 s, pas encore expirée
+        Assert.False(commande.EstExpireeA(Maintenant + new TimeSpan(0, 14, 59)));
+        // When / Then : à 15 min, expirée
+        Assert.True(commande.EstExpireeA(Maintenant + TimeSpan.FromMinutes(15)));
     }
 
-    [Fact(Skip = "TP3 R4")]
+    [Fact]
     public void R4_on_ne_peut_pas_payer_une_commande_expiree()
     {
         // TODO TP3 R4 : ConfirmerPaiement 16 minutes après l'ouverture lève CommandeExpireeException
+        // Given : une commande avec un billet
+        Commande commande = UneCommandeOuverteA(Maintenant);
+        commande.AjouterBillets(Formule.Vip(), Tranche(1, 299));
+        // When / Then : payer 16 minutes après l'ouverture est refusé
+        Assert.ThrowsAny<CommandeExpireeException>(() => commande.ConfirmerPaiement(Maintenant + TimeSpan.FromMinutes(16)));
     }
 
-    [Fact(Skip = "TP3 R4")]
+    [Fact]
     public void R4_l_expiration_publie_CommandeExpiree()
     {
         // TODO TP3 R4 : Expirer() passe la commande EXPIREE et enregistre CommandeExpiree
+        // Given : une commande ouverte à Maintenant
+        Commande commande = UneCommandeOuverteA(Maintenant);
+        // When : on la fait expirer après 15 minutes
+        commande.Expirer(Maintenant + TimeSpan.FromMinutes(15));
+        // Then : statut EXPIREE et un seul événement CommandeExpiree
+        Assert.Equal(StatutCommande.EXPIREE, commande.Statut);
+        Assert.IsType<CommandeExpiree>(Assert.Single(commande.Evenements));
     }
 
     // ---------- Paiement ----------
