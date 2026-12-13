@@ -47,10 +47,15 @@ public class CommandeTest
         Assert.True(commande.EstExpireeA(Maintenant + TimeSpan.FromMinutes(15)));
     }
 
-    [Fact(Skip = "TP3 R4")]
+    [Fact]
     public void R4_on_ne_peut_pas_payer_une_commande_expiree()
     {
         // TODO TP3 R4 : ConfirmerPaiement 16 minutes après l'ouverture lève CommandeExpireeException
+        // Given : une commande avec un billet
+        Commande commande = UneCommandeOuverteA(Maintenant);
+        commande.AjouterBillets(Formule.Vip(), Tranche(1, 299));
+        // When / Then : payer 16 minutes après l'ouverture est refusé
+        Assert.ThrowsAny<CommandeExpireeException>(() => commande.ConfirmerPaiement(Maintenant + TimeSpan.FromMinutes(16)));
     }
 
     [Fact(Skip = "TP3 R4")]
