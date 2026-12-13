@@ -60,6 +60,10 @@ public class Commande : RacineAgregat
     {
         ExigerStatut(StatutCommande.EN_COURS);
         // TODO TP3 R4 : refuser le paiement d'une commande expirée (CommandeExpireeException)
+        if (EstExpireeA(maintenant))
+        {
+            throw new CommandeExpireeException(Id);
+        }
         if (_lignes.Count == 0)
         {
             throw new ExceptionMetier("Impossible de payer une commande vide");
