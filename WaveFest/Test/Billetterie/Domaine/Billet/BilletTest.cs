@@ -22,10 +22,12 @@ public class BilletTest
         Assert.Equal(Bob, billet.Titulaire);
     }
 
-    [Fact(Skip = "TP3 R5")]
+    [Fact]
     public void R5_changement_de_nom_refuse_a_partir_de_J_moins_7()
     {
-        // TODO TP3 R5 : à J-7 pile, ChangementDeNomHorsDelaiException et le titulaire reste ALICE
+        var billet = UnPass3JoursAchete149Euros();
+        Assert.ThrowsAny<ChangementDeNomHorsDelaiException>(() => billet.ChangerTitulaire(Bob, Dates.Ouverture.AddDays(-7), Dates));
+        Assert.Equal(Alice, billet.Titulaire);
     }
 
     // ---------- R6 : revente plafonnée, commission 5 % ----------
