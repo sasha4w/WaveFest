@@ -60,7 +60,7 @@ public class GrilleTarifaire
                 }
                 
                 vague.Vendre(1);
-                tranches.Add(new Tranche(vague.Code, quantite, vague.Prix(type)));
+                tranches.Add(new Tranche(vague.Code, Quantite.De(1), vague.Prix(type)));
             }
         }
         catch (ExceptionMetier)

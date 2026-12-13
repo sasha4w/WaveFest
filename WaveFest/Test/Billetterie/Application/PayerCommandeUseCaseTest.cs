@@ -2,6 +2,7 @@ namespace WaveFest.Test.Billetterie.Application;
 
 using WaveFest.Main.Billetterie.Application;
 using WaveFest.Main.Billetterie.Application.Ports;
+using WaveFest.Main.Billetterie.Domaine.Commande;
 using WaveFest.Main.Billetterie.Domaine.Commun;
 using WaveFest.Main.Billetterie.Domaine.Offre;
 using WaveFest.Main.Billetterie.Infrastructure.Evenements;
@@ -44,10 +45,19 @@ public class PayerCommandeUseCaseTest
         return _acheter.Executer(new AcheterPass(FestivalierId.Nouveau(), EmailAlice, Alice, formule, Quantite.De(quantite)));
     }
 
-    [Fact(Skip = "TP3 : à activer une fois PayerCommandeUseCase implémenté")]
+    [Fact(Skip = "TP3 : en attente de PayerCommandeUseCase.Executer()")]
     public void Payer_emet_un_billet_par_place_et_publie_CommandePayee()
     {
-        // TODO TP3 : Given une commande de 3 pass, When on la paie, Then 3 billets émis, commande PAYEE, CommandePayee publié
+        CommandeId id = AliceAchete(Formule.TroisJours(), 3);
+
+        ResultatPaiement resultat = _payer.Executer(id);
+
+        Assert.IsType<ResultatPaiement.PaiementConfirme>(resultat);
+        Assert.Equal(3, _billets.DeLaCommande(id).Count);
+        Assert.Equal(StatutCommande.PAYEE, _commandes.ParId(id)!.Statut);
+        CommandePayee evenement = Assert.Single(_publicateur.Publies.OfType<CommandePayee>());
+        Assert.Equal(id, evenement.CommandeId);
+        Assert.Equal(3, evenement.Billets.Count);
     }
 
     [Fact(Skip = "TP3 R4")]
