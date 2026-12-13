@@ -27,16 +27,7 @@ public class GrilleTarifaire
     }
 
     private Vague? NextVague(CodeVague code)
-    {
-        var vague = code switch
-        {
-            CodeVague.EARLY => Vague(CodeVague.REGULAR),
-            CodeVague.REGULAR => Vague(CodeVague.LAST_MINUTE),
-            _ => null
-        };
-
-        return vague;
-    }
+        => Enum.GetValues<CodeVague>().Contains(code + 1) ? Vague(code + 1) : null;
 
     /// <summary>
     /// Réserve des places et renvoie les tranches tarifaires correspondantes.
