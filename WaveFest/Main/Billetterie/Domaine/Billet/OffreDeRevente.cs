@@ -10,7 +10,8 @@ public sealed record OffreDeRevente(BilletId Billet, Montant Prix, Montant Commi
     /// <summary>R6 : la commission de WaveFest est de 5 % du prix de revente ; le vendeur touche le reste.</summary>
     public static OffreDeRevente Pour(BilletId billet, Montant prix)
     {
-        // TODO TP3 R6 : calculer la commission (5 %) et le net vendeur
-        throw new NotImplementedException("TODO TP3 R6");
+        var commission = new Montant(prix.Valeur * CommissionPct / 100, prix.Devise);
+        var netVendeur = new Montant(prix.Valeur - commission.Valeur, prix.Devise);
+        return new OffreDeRevente(billet, prix, commission, netVendeur);
     }
 }

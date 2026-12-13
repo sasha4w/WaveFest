@@ -14,35 +14,47 @@ public class BilletTest
 
     // ---------- R5 : changement de nom gratuit jusqu'à J-7 ----------
 
-    [Fact(Skip = "TP3 R5")]
+    [Fact]
     public void R5_changement_de_nom_accepte_avant_J_moins_7()
     {
-        // TODO TP3 R5 : à J-8, le titulaire devient BOB
+        var billet = UnPass3JoursAchete149Euros();
+        billet.ChangerTitulaire(Bob, Dates.Ouverture.AddDays(-8), Dates);
+        Assert.Equal(Bob, billet.Titulaire);
     }
 
-    [Fact(Skip = "TP3 R5")]
+    [Fact]
     public void R5_changement_de_nom_refuse_a_partir_de_J_moins_7()
     {
-        // TODO TP3 R5 : à J-7 pile, ChangementDeNomHorsDelaiException et le titulaire reste ALICE
+        var billet = UnPass3JoursAchete149Euros();
+        Assert.ThrowsAny<ChangementDeNomHorsDelaiException>(() => billet.ChangerTitulaire(Bob, Dates.Ouverture.AddDays(-7), Dates));
+        Assert.Equal(Alice, billet.Titulaire);
     }
 
     // ---------- R6 : revente plafonnée, commission 5 % ----------
 
-    [Fact(Skip = "TP3 R6")]
+    [Fact]
     public void R6_revente_refusee_au_dessus_du_prix_d_achat()
     {
-        // TODO TP3 R6 : revendre à 150 € un billet payé 149 € lève PrixDeReventeTropEleveException
+        var billet = UnPass3JoursAchete149Euros();
+        Assert.ThrowsAny<PrixDeReventeTropEleveException>(() => billet.MettreEnRevente(Montant.Euros(150)));
     }
 
-    [Fact(Skip = "TP3 R6")]
+    [Fact]
     public void R6_revente_au_prix_d_achat_commission_de_5_pourcents()
     {
-        // TODO TP3 R6 : à 149 €, commission 7,45 €, net vendeur 141,55 €, billet EN_REVENTE
+        var billet = UnPass3JoursAchete149Euros();
+        var offre = billet.MettreEnRevente(Montant.Euros(149));
+        Assert.Equal(Montant.Euros("7.45"), offre.Commission);
+        Assert.Equal(Montant.Euros("141.55"), offre.NetVendeur);
+        Assert.Equal(StatutBillet.EN_REVENTE, billet.Statut);
     }
 
-    [Fact(Skip = "TP3 R6")]
+    [Fact]
     public void R6_apres_revente_le_billet_change_de_titulaire()
     {
-        // TODO TP3 R6 : ConclureRevente(BOB) : titulaire BOB, prix de référence = prix de revente, événement BilletRevendu
+        var billet = UnPass3JoursAchete149Euros();
+        billet.MettreEnRevente(billet.PrixPaye);
+        billet.ConclureRevente(Bob, Maintenant);
+        Assert.Equal(Bob, billet.Titulaire);
     }
 }

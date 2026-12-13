@@ -29,7 +29,11 @@ public class Billet : RacineAgregat
     public void ChangerTitulaire(Titulaire nouveau, DateTimeOffset maintenant, DatesFestival dates)
     {
         ExigerStatut(StatutBillet.VALIDE);
-        // TODO TP3 R5 : refuser le changement à partir de J-7 (ChangementDeNomHorsDelaiException)
+        if (dates.LimiteChangementDeNom() <= maintenant)
+        {
+            throw new ChangementDeNomHorsDelaiException(Id);
+        }
+
         Titulaire = nouveau ?? throw new ArgumentNullException(nameof(nouveau));
     }
 
@@ -37,8 +41,15 @@ public class Billet : RacineAgregat
     public OffreDeRevente MettreEnRevente(Montant prixDemande)
     {
         ExigerStatut(StatutBillet.VALIDE);
-        // TODO TP3 R6 : refuser un prix supérieur au prix payé, créer l'offre, passer EN_REVENTE
-        throw new NotImplementedException("TODO TP3 R6");
+        if (prixDemande.EstSuperieurA(PrixPaye))
+        {
+            throw new PrixDeReventeTropEleveException(Id, prixDemande, PrixPaye);
+        }
+
+        var offre = OffreDeRevente.Pour(Id, prixDemande);
+        OffreEnCours = offre;
+        Statut = StatutBillet.EN_REVENTE;
+        return offre;
     }
 
     /// <summary>Un acquéreur a payé : le billet change de titulaire et de prix de référence.</summary>
