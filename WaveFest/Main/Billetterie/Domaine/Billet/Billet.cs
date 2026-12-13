@@ -30,6 +30,11 @@ public class Billet : RacineAgregat
     {
         ExigerStatut(StatutBillet.VALIDE);
         // TODO TP3 R5 : refuser le changement à partir de J-7 (ChangementDeNomHorsDelaiException)
+        if (dates.LimiteChangementDeNom() <= maintenant)
+        {
+            throw new ChangementDeNomHorsDelaiException(Id);
+        }
+
         Titulaire = nouveau ?? throw new ArgumentNullException(nameof(nouveau));
     }
 
