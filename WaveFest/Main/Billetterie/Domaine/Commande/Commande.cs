@@ -37,9 +37,12 @@ public class Commande : RacineAgregat
     {
         ExigerStatut(StatutCommande.EN_COURS);
         int demandes = tranches.Sum(t => t.Quantite.Valeur);
-        // TODO TP3 R1 : refuser l'ajout si la commande dépasse 6 billets (LimiteDeBilletsDepasseeException)
         foreach (Tranche t in tranches)
         {
+            if (_lignes.Count > 6)
+            {
+                throw new CommandeNonModifiableException(Id, Statut);
+            }
             _lignes.Add(new LigneCommande(formule, t.Quantite, t.PrixUnitaire, t.Vague));
         }
     }
