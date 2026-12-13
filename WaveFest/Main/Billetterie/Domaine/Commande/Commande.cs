@@ -52,7 +52,7 @@ public class Commande : RacineAgregat
     public bool EstExpireeA(DateTimeOffset maintenant)
     {
         // TODO TP3 R4 : en cours ET 15 minutes écoulées depuis l'ouverture
-        throw new NotImplementedException("TODO TP3 R4");
+        return Statut == StatutCommande.EN_COURS && maintenant - OuverteLe >= DelaiDePaiement;
     }
 
     /// <summary>À appeler AVANT de solliciter le PSP : on ne fait pas payer une commande expirée ou vide.</summary>
@@ -60,6 +60,10 @@ public class Commande : RacineAgregat
     {
         ExigerStatut(StatutCommande.EN_COURS);
         // TODO TP3 R4 : refuser le paiement d'une commande expirée (CommandeExpireeException)
+        if (EstExpireeA(maintenant))
+        {
+            throw new CommandeExpireeException(Id);
+        }
         if (_lignes.Count == 0)
         {
             throw new ExceptionMetier("Impossible de payer une commande vide");
@@ -85,6 +89,12 @@ public class Commande : RacineAgregat
     public void Expirer(DateTimeOffset maintenant)
     {
         // TODO TP3 R4 : vérifier l'expiration, passer au statut EXPIREE, enregistrer CommandeExpiree
+        if (!EstExpireeA(maintenant))
+        {
+            throw new ExceptionMetier("Commande ne peut pas encore expirer");
+        }
+        Statut = StatutCommande.EXPIREE;
+        Enregistrer(new CommandeExpiree(Id, Lignes, maintenant));
     }
 
     private void ExigerStatut(StatutCommande attendu)
