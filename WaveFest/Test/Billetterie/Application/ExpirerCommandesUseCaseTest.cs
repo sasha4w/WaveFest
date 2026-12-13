@@ -1,6 +1,9 @@
 namespace WaveFest.Test.Billetterie.Application;
 
 using WaveFest.Main.Billetterie.Application;
+using WaveFest.Main.Billetterie.Domaine.Commande;
+using WaveFest.Main.Billetterie.Domaine.Commun;
+using WaveFest.Main.Billetterie.Domaine.Offre;
 using WaveFest.Main.Billetterie.Infrastructure.Evenements;
 using WaveFest.Main.Billetterie.Infrastructure.Persistance;
 using WaveFest.Test.Support;
@@ -20,10 +23,18 @@ public class ExpirerCommandesUseCaseTest
         _expirer = new ExpirerCommandesUseCase(_commandes, _grilles, new PublicateurEvenementsEnMemoire(), _horloge);
     }
 
-    [Fact(Skip = "TP3 R4")]
+    [Fact(Skip = "TP3 R4 : en attente de ExpirerCommandesUseCase.Executer()")]
     public void R4_les_places_d_une_commande_expiree_sont_rendues_au_quota()
     {
-        // TODO TP3 R4 : 4 places EARLY réservées puis 15 min écoulées : la commande expire et EARLY retrouve 10 places
+        CommandeId id = _acheter.Executer(new AcheterPass(FestivalierId.Nouveau(), Fixtures.EmailAlice, Fixtures.Alice, Formule.TroisJours(), Quantite.De(4)));
+        Assert.Equal(6, _grilles.Courante().Vague(CodeVague.EARLY).PlacesRestantes());
+
+        _horloge.Avancer(TimeSpan.FromMinutes(15));
+        int expirees = _expirer.Executer();
+
+        Assert.Equal(1, expirees);
+        Assert.Equal(StatutCommande.EXPIREE, _commandes.ParId(id)!.Statut);
+        Assert.Equal(10, _grilles.Courante().Vague(CodeVague.EARLY).PlacesRestantes());
     }
 
     [Fact(Skip = "TP3 R4")]
