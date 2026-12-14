@@ -1,6 +1,8 @@
 namespace WaveFest.Main.Billetterie.Application;
 
 using WaveFest.Main.Billetterie.Application.Ports;
+using WaveFest.Main.Billetterie.Domaine.Billet;
+using WaveFest.Main.Billetterie.Domaine.Commande;
 using WaveFest.Main.Billetterie.Domaine.Commun;
 
 /// <summary>
@@ -31,6 +33,30 @@ public class PayerCommandeUseCase
     public ResultatPaiement Executer(CommandeId id)
     {
         // TODO TP3 : implémenter le cas d'utilisation (voir la documentation de la classe)
-        throw new NotImplementedException("TODO TP3");
+        Commande commande = _commandes.ParId(id) ?? throw new CommandeIntrouvableException(id);
+        DateTimeOffset maintenant = _horloge.Maintenant();
+
+        commande.VerifierPayableA(maintenant);
+        ResultatPaiement resultat = _paiement.Payer(id, commande.Total());
+        if (resultat is not ResultatPaiement.PaiementConfirme)
+        {
+            return resultat;
+        }
+
+        commande.ConfirmerPaiement(maintenant);
+        foreach (BilletAttribue billetAttribue in commande.BilletsAttribues)
+        {
+            Billet billet = Billet.Emettre(
+                billetAttribue.BilletId,
+                id,
+                billetAttribue.Formule,
+                commande.Titulaire,
+                billetAttribue.PrixPaye);
+            _billets.Enregistrer(billet);
+        }
+
+        _commandes.Enregistrer(commande);
+        _publicateur.Publier(commande.ExtraireEvenements());
+        return resultat;
     }
 }
