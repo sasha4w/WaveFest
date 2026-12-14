@@ -44,7 +44,9 @@ public class GrilleTarifaireTest
     {
         var grille = GrilleStandard();
         
-        Assert.ThrowsAny<PlusDePlacesException>(() => grille.Reserver(TypePass.PASS_1_JOUR, new Quantite(1001), FinLastMinute));
+        Assert.ThrowsAny<PlusDePlacesException>(
+            () => grille.Reserver(TypePass.PASS_1_JOUR, new Quantite(grille.VagueActive(FinLastMinute)
+                !.PlacesRestantes() + 1), FinLastMinute));
         Assert.Equal(1000, grille.Vague(CodeVague.LAST_MINUTE)!.PlacesRestantes());
     }
 }
