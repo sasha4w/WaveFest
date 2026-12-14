@@ -7,7 +7,6 @@ public sealed record Quantite
 
     public Quantite(int valeur)
     {
-        // TODO TP3 : refuser une quantité nulle ou négative (ExceptionMetier)
         Valeur = valeur;
         if (valeur <= 0)
         {

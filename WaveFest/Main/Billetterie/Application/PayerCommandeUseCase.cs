@@ -32,7 +32,6 @@ public class PayerCommandeUseCase
 
     public ResultatPaiement Executer(CommandeId id)
     {
-        // TODO TP3 : implémenter le cas d'utilisation (voir la documentation de la classe)
         Commande commande = _commandes.ParId(id) ?? throw new CommandeIntrouvableException(id);
         DateTimeOffset maintenant = _horloge.Maintenant();
 

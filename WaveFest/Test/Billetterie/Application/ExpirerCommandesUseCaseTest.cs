@@ -23,7 +23,7 @@ public class ExpirerCommandesUseCaseTest
         _expirer = new ExpirerCommandesUseCase(_commandes, _grilles, new PublicateurEvenementsEnMemoire(), _horloge);
     }
 
-    [Fact(Skip = "TP3 R4 : en attente de ExpirerCommandesUseCase.Executer()")]
+    [Fact]
     public void R4_les_places_d_une_commande_expiree_sont_rendues_au_quota()
     {
         CommandeId id = _acheter.Executer(new AcheterPass(FestivalierId.Nouveau(), Fixtures.EmailAlice, Fixtures.Alice, Formule.TroisJours(), Quantite.De(4)));
@@ -37,7 +37,7 @@ public class ExpirerCommandesUseCaseTest
         Assert.Equal(10, _grilles.Courante().Vague(CodeVague.EARLY).PlacesRestantes());
     }
 
-    [Fact(Skip = "TP3 R4 : en attente de ExpirerCommandesUseCase.Executer()")]
+    [Fact]
     public void R4_une_commande_recente_n_expire_pas()
     {
         CommandeId id = _acheter.Executer(new AcheterPass(FestivalierId.Nouveau(), Fixtures.EmailAlice, Fixtures.Alice, Formule.TroisJours(), Quantite.De(4)));

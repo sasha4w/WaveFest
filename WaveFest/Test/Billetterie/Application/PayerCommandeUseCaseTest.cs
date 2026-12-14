@@ -45,7 +45,7 @@ public class PayerCommandeUseCaseTest
         return _acheter.Executer(new AcheterPass(FestivalierId.Nouveau(), EmailAlice, Alice, formule, Quantite.De(quantite)));
     }
 
-    [Fact(Skip = "TP3 : en attente de PayerCommandeUseCase.Executer()")]
+    [Fact]
     public void Payer_emet_un_billet_par_place_et_publie_CommandePayee()
     {
         CommandeId id = AliceAchete(Formule.TroisJours(), 3);
@@ -60,7 +60,7 @@ public class PayerCommandeUseCaseTest
         Assert.Equal(3, evenement.Billets.Count);
     }
 
-    [Fact(Skip = "TP3 R4 : en attente de PayerCommandeUseCase.Executer()")]
+    [Fact]
     public void R4_une_commande_expiree_n_est_jamais_envoyee_au_psp()
     {
         CommandeId id = AliceAchete(Formule.TroisJours(), 2);

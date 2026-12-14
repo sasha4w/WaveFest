@@ -37,12 +37,13 @@ public class Commande : RacineAgregat
     {
         ExigerStatut(StatutCommande.EN_COURS);
         int demandes = tranches.Sum(t => t.Quantite.Valeur);
+        // R1 : vérifié avant tout ajout, pour que ce soit tout ou rien
+        if (NombreDeBillets() + demandes > MaxBillets)
+        {
+            throw new LimiteDeBilletsDepasseeException(Id, MaxBillets);
+        }
         foreach (Tranche t in tranches)
         {
-            if (_lignes.Count > 6)
-            {
-                throw new CommandeNonModifiableException(Id, Statut);
-            }
             _lignes.Add(new LigneCommande(formule, t.Quantite, t.PrixUnitaire, t.Vague));
         }
     }
@@ -54,7 +55,6 @@ public class Commande : RacineAgregat
     /// <summary>R4 : vrai si la commande est encore en cours alors que le délai de paiement est écoulé.</summary>
     public bool EstExpireeA(DateTimeOffset maintenant)
     {
-        // TODO TP3 R4 : en cours ET 15 minutes écoulées depuis l'ouverture
         return Statut == StatutCommande.EN_COURS && maintenant - OuverteLe >= DelaiDePaiement;
     }
 
@@ -62,7 +62,7 @@ public class Commande : RacineAgregat
     public void VerifierPayableA(DateTimeOffset maintenant)
     {
         ExigerStatut(StatutCommande.EN_COURS);
-        // TODO TP3 R4 : refuser le paiement d'une commande expirée (CommandeExpireeException)
+        
         if (EstExpireeA(maintenant))
         {
             throw new CommandeExpireeException(Id);
@@ -91,7 +91,6 @@ public class Commande : RacineAgregat
     /// <summary>R4 : la commande expire ; l'événement porte les lignes pour que l'on puisse libérer les quotas.</summary>
     public void Expirer(DateTimeOffset maintenant)
     {
-        // TODO TP3 R4 : vérifier l'expiration, passer au statut EXPIREE, enregistrer CommandeExpiree
         if (!EstExpireeA(maintenant))
         {
             throw new ExceptionMetier("Commande ne peut pas encore expirer");

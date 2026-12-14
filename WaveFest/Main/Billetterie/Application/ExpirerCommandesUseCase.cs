@@ -28,13 +28,12 @@ public class ExpirerCommandesUseCase
     /// <returns>le nombre de commandes expirées.</returns>
     public int Executer()
     {
-        // TODO TP3 R4 : faire expirer les commandes concernées et libérer leurs places
         DateTimeOffset maintenant = _horloge.Maintenant();
-        IReadOnlyList<Commande> aExpirer = _.commandes.EnCoursOuvertesAvant(maintenant - Commande.DelaiDePaiement);
+        IReadOnlyList<Commande> aExpirer = _commandes.EnCoursOuvertesAvant(maintenant - Commande.DelaiDePaiement);
 
         if (aExpirer.Count == 0)
         {
-            return 0
+            return 0;
         }
 
         GrilleTarifaire grille = _grilles.Courante();
@@ -54,10 +53,9 @@ public class ExpirerCommandesUseCase
 
         }
 
-        _.grilles.Enregistrer(grille);
-        _.publicateur.Publier(evenements);
+        _grilles.Enregistrer(grille);
+        _publicateur.Publier(evenements);
 
-        return aExpirer.Count
-
+        return aExpirer.Count;
     }
 }
